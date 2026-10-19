@@ -93,4 +93,4 @@ node test/run.mjs
 
 ## License
 
-See [LICENSE](LICENSE). Copyright (c) 2026 Darknode-Official (Manav Prasad).
+See [LICENSE](LICENSE). Copyright (c) 2026 Darknode-Official.
