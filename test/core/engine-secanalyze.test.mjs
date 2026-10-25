@@ -109,6 +109,7 @@ group("secanalyze: MAC", () => {
 const src = fileURLToPath(new URL("../../src/", import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), "di-sec-"));
 for (const f of readdirSync(src)) if (f.endsWith(".js")) writeFileSync(join(dir, f), readFileSync(join(src, f), "utf8").replace(/"\/js\/engine\//g, '"./'));
+writeFileSync(join(dir, "package.json"), '{"type":"module"}'); // copies are ESM; Node <22 doesn't infer that from syntax
 process.on("exit", () => { try { rmSync(dir, { recursive: true, force: true }); } catch (_) {} });
 const E = await import(pathToFileURL(join(dir, "engine.js")).href);
 const { CORPUS } = await import(pathToFileURL(join(dir, "corpus.js")).href);
