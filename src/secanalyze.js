@@ -213,7 +213,7 @@ export function analyze(input) {
   // JWT (a literal token present, or an explicit ask)
   if (looksLikeJwt(raw) || /\bjwt\b|json web token/.test(low)) return decodeJwt(raw);
   // hash identification
-  if (/\b(identify|what\s*(?:kind|type|sort)?(?:\s+of)?|which|name)\b[^]*\bhash\b|\bhash\b[^]*\b(identif|what|which|type|kind)/.test(low) || /^hashid\b/.test(low)) {
+  if (/\b(identify|whats?\s*(?:kind|type|sort)?(?:\s+of)?|which|name)\b[^]*\bhash\b|\bhash\b[^]*\b(identif|what|which|type|kind)/.test(low) || /^hashid\b/.test(low)) {
     const tok = (raw.match(/\$[0-9a-z$][^\s]+|\b[0-9a-fA-F]{8,128}\b/) || [])[0] || payloadAfterColonOrQuote(raw) || "";
     return identifyHash(tok.trim());
   }

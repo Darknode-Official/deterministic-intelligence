@@ -118,6 +118,10 @@ const route = (q) => E.respond(q, model);
 
 group("secanalyze: routed by the engine", () => {
   test("a bare JWT is decoded", () => { const r = route(JWT); assert.equal(r.skill, "secanalyze"); assert.equal(r.title, "JWT decoded"); });
+  test("'what is this hash <md5>' identifies it instead of doing arithmetic on its digits", () => {
+    for (const q of ["what is this hash ", "what's this hash: ", "whats that hash "]) { const r = route(q + "5f4dcc3b5aa765d61d8327deb882cf99"); assert.equal(r.skill, "secanalyze"); assert.ok(/Hash identification/.test(r.title)); }
+    assert.equal(route("what is the md5 hash of deadbeef").skill, "encode");
+  });
   test("'identify this hash <md5>' routes to hash ID", () => { const r = route("identify this hash 5d41402abc4b2a76b9719d911017c592"); assert.equal(r.skill, "secanalyze"); assert.ok(/Hash identification/.test(r.title)); });
   test("'base58 encode Hello' routes to secanalyze", () => { assert.equal(route("base58 encode Hello").skill, "secanalyze"); });
   test("'extract iocs ...' routes to secanalyze", () => { const r = route("extract iocs from: evil.com 10.0.0.5 CVE-2021-44228"); assert.equal(r.skill, "secanalyze"); });

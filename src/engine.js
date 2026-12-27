@@ -150,7 +150,7 @@ function score(input) {
   const hashToken = /\$[0-9a-z$][^\s]{6,}|\b[0-9a-f]{8,128}\b/i.test(s);
   if (SA.looksLikeJwt(s)) add("secanalyze", 12, "a JWT to decode");
   else if (has(/\bjwt\b|json web token/) && has(/decode|parse|read|inspect|expand|decrypt|what.*(?:in|say)/)) add("secanalyze", 9, "a JWT request");
-  if (hashToken && (has(/\bidentif\w*\b[^]*\bhash\b|\bhash\b[^]*\bidentif/) || has(/\bwhat\s*(?:kind|type|sort)?(?:\s+of)?\s*hash\b/) || has(/\bwhich hash\b|\bhash type\b|\btype of hash\b/) || /^hashid\b/.test(low))) add("secanalyze", 11, "identify a hash");
+  if (hashToken && (has(/\bidentif\w*\b[^]*\bhash\b|\bhash\b[^]*\bidentif/) || has(/\bwhat\s*(?:kind|type|sort)?(?:\s+of)?\s*hash\b/) || has(/\bwhat(?:\s+is|'?s)?\s+(?:this|that|the following)\s+hash\b|\bwhich hash\b|\bhash type\b|\btype of hash\b/) || /^hashid\b/.test(low))) add("secanalyze", 11, "identify a hash");
   {
     const numericBase = has(/\b(?:to|in|into|as)\s+base\s*(?:32|58)\b/) && !has(/encode|decode|["':]/);
     if (has(/\bbase\s*58\b/) && !numericBase) add("secanalyze", 9, "base58");
