@@ -4,7 +4,7 @@ A from-scratch reasoning engine that is **deterministic, offline, and contains n
 
 - **No model weights.** Nothing is downloaded or inferred. The whole engine is plain JavaScript.
 - **No network, no API keys.** It runs entirely in Node or a browser, air-gapped.
-- **Same input, same output.** Results are reproducible and testable (586 unit tests).
+- **Same input, same output.** Results are reproducible and testable (587 unit tests).
 
 DI is the deterministic engine that powers the "Deterministic Intelligence" tab on [darknode.ai](https://darknode.ai). This repository is the engine on its own.
 
@@ -94,7 +94,7 @@ The dictionary is optional: the engine answers without it, and only its own test
 node test/run.mjs
 ```
 
-586 zero-dependency unit tests cover routing, arithmetic, units, dates, the knowledge base, language inflection, code generation, security analysis, games, and the honesty guarantees (refuse rather than invent).
+587 zero-dependency unit tests cover routing, arithmetic, units, dates, the knowledge base, language inflection, code generation, security analysis, games, and the honesty guarantees (refuse rather than invent).
 
 ## License
 
