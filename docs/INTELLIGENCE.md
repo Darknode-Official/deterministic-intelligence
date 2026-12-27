@@ -1,5 +1,9 @@
 # Making DI Smart — Research + Architecture
 
+> **Status (2026-12-26):** this is a plan, not a description of the code. Parts that exist:
+> the concept index, security analysis (`src/secanalyze.js`) and the game generator
+> (`src/gamegen.js`). There is no local neural model; `src/smart.js` calls a server route.
+
 A plan to push DI (the deterministic, offline, zero-dependency reasoning engine)
 toward "AI-level" capability under three hard constraints set by the owner:
 

@@ -4,7 +4,7 @@ A from-scratch reasoning engine that is **deterministic, offline, and contains n
 
 - **No model weights.** Nothing is downloaded or inferred. The whole engine is plain JavaScript.
 - **No network, no API keys.** It runs entirely in Node or a browser, air-gapped.
-- **Same input, same output.** Results are reproducible and testable (511 unit tests).
+- **Same input, same output.** Results are reproducible and testable (586 unit tests).
 
 DI is the deterministic engine that powers the "Deterministic Intelligence" tab on [darknode.ai](https://darknode.ai). This repository is the engine on its own.
 
@@ -19,6 +19,8 @@ DI is the deterministic engine that powers the "Deterministic Intelligence" tab 
 | Language | `past tense of run`, `plural of cactus`, `comparative of good`, `reverse hello` |
 | Text and encoding | `base64 encode hello`, `md5 of password`, `count the vowels in mississippi` |
 | Code generation | `write a python function that reverses a list`, `sum of the squares of the evens in javascript` |
+| Security analysis | `identify hash 5f4dcc3b5aa765d61d8327deb882cf99`, `decode this jwt <token>`, `extract iocs from <text>` |
+| Games | `make a snake game`, `create a space shooter game` (one HTML file) |
 | Everyday helpers | `tip on 48.50 for 3 people`, `BMI 70kg 1.75m`, `roll 2d6`, `uuid` |
 | Typo tolerance | `wht is teh captial of frnace` is understood and answered |
 
@@ -60,15 +62,18 @@ console.log(answer.title); // "Unit conversion"
 console.log(answer.body);  // "20 miles equals 32.18688 km (length) ..."
 ```
 
-`respond(input, model)` returns `{ skill, confidence, title, body, pre? }`. `buildModel` seeds the prediction phrasebook; pass an empty string for a minimal model.
+`respond(input, model)` returns `{ skill, confidence, title, body }`, plus `pre`, `note`, `why`, `alternatives`, `fixed` and `result` when they apply. `buildModel` seeds the prediction phrasebook; pass an empty string for a minimal model.
 
 ## How it is structured
 
 All source lives in `src/`:
 
 - `engine.js` - routing, typo pipeline, rephrasing, and the `respond` / `agent` entry points.
-- `skills.js`, `advanced.js`, `everyday.js`, `kb.js`, `know.js`, `facts.js` - the skills and knowledge tables.
-- `gen.js`, `programs.js`, `synth.js` - the deterministic code generator.
+- `skills.js`, `advanced.js`, `everyday.js`, `more.js`, `howto.js`, `kb.js`, `kb-countries.js`, `kb-people.js`, `kb-syntax.js`, `know.js`, `facts.js` - the skills and knowledge tables.
+- `gen.js`, `programs.js`, `synth.js` - the deterministic code generator; `gamegen.js` builds games from parts.
+- `secanalyze.js` - hash identification, JWT decoding, encodings and IOC extraction.
+- `concepts.js`, `concept-index.js`, `concept-lookup.js` - maps loose wording to commands. Rebuild the index with `node tools/build-concept-index.mjs`.
+- `predict.js`, `corpus.js` - the word predictor (it counts word sequences in the bundled text).
 - `spell.js`, `words.js`, `lexicon.js`, `lexicon.txt` - typo correction and the optional WordNet dictionary.
 - `nlp.js`, `inflect.js`, `units.js`, `matrix.js`, `hash.js`, `data.js` - supporting logic.
 - `smart.js` - an **optional** bridge to a server route for free-form requests; the deterministic core never imports it and ships no key.
@@ -81,7 +86,7 @@ All source lives in `src/`:
 node tools/di-lexicon-build.mjs <path-to-wordnet-db-dict-dir>
 ```
 
-The dictionary is optional: the engine answers without it, and the test suite runs without loading it.
+The dictionary is optional: the engine answers without it, and only its own tests load it.
 
 ## Tests
 
@@ -89,7 +94,7 @@ The dictionary is optional: the engine answers without it, and the test suite ru
 node test/run.mjs
 ```
 
-511 zero-dependency unit tests cover routing, arithmetic, units, dates, the knowledge base, language inflection, code generation, and the honesty guarantees (refuse rather than invent).
+586 zero-dependency unit tests cover routing, arithmetic, units, dates, the knowledge base, language inflection, code generation, security analysis, games, and the honesty guarantees (refuse rather than invent).
 
 ## License
 
